@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:common="clr-namespace:MyApp.Common"
+       xmlns:pages="clr-namespace:MyApp.Pages"
+       x:Class="MyApp.AppShell"
+       FlyoutBehavior="Flyout">
+
+    <!-- 侧边栏头部 -->
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout BackgroundColor="#2c3e50" Padding="20">
+            <Label Text="账号切换" TextColor="White" FontSize="18"/>
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+        <Shell.FlyoutContent>
+            <CollectionView x:Name="cvUsers" Margin="10" SelectionMode="Single">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout>
+                            <Button Text="{Binding Account}"
+                            BackgroundColor="Transparent"
+                            TextColor="Black"
+                            HorizontalOptions="Start"
+                            Clicked="UserClicked"/>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Shell.FlyoutContent>
+
+        <!-- 登录页 -->
+    <ShellContent Route="Login" ContentTemplate="{DataTemplate common:LoginPage}" />
+
+    <!-- 主页面 -->
+    <TabBar Route="Main">
+        <Tab Title="首页">
+            <ShellContent ContentTemplate="{DataTemplate pages:CityPage}" />
+        </Tab>
+        <Tab Title="我的">
+            <ShellContent ContentTemplate="{DataTemplate pages:ProfilePage}" />
+        </Tab>
+    </TabBar>
+
+</Shell>
